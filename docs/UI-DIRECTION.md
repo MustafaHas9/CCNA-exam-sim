@@ -31,3 +31,17 @@ End Exam, and calm review screens. The owner will describe Boson's interface lat
 - **CLI text** (configurations, `show` output, prompts) is shown exactly as Cisco IOS prints it: monospace, `Router#` and
   `Router(config)#` style prompts, real keywords and spacing, in a dark terminal-style block. It is selectable text, not an image.
 - Reference images supplied by the owner (the Boson screenshot) are kept outside the repo.
+
+## Sample status (2026-12-27)
+
+Five samples were built outside this repo in `ccna-ui-samples/` (sources in `src/`, built single files in
+`dist/`). They share invented content (one original OSPF question, fake results and analytics) and differ in visual system and
+layout shell:
+
+1. Impeccable, "Patch Panel": wiring-closet world, light rack gray, label-tape surfaces, patch-cord colors per domain.
+2. Impeccable, "Textbook": printed certification guide, paper and ink, ruled tables, running head.
+3. taste, "Switchboard": dark graphite, one scope line above tabbed views, every rate shown with its counts.
+4. taste, "Directory": light, question index beside the current record.
+5. Exam-window replica: classic desktop exam window with the bottom icon toolbar, from the owner's screenshot.
+
+The owner chooses one (or a mix). The mockup code is throwaway.
