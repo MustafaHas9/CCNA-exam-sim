@@ -54,8 +54,6 @@ define('ui/views', ['util/dom', 'ui/graphics', 'content/blueprint', 'analytics/s
           h('h2', {}, 'Explanation:'),
           q.explanation.map(block),
           wrong.map(function (o) { return block(q.why[o.id]); }),
-          h('h3', {}, 'References:'),
-          h('ul', {}, q.citations.map(function (c) { return h('li', {}, h('a', { href: c.url, target: '_blank', rel: 'noopener noreferrer' }, c.title)); })),
           h('p', { class: 'objective' }, 'Objective ' + q.objective + ', ' + bp.objectives.filter(function (o) { return o.id === q.objective; })[0].title)
         ]));
       }

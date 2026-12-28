@@ -41,7 +41,7 @@ like, not for copying. The project rule is that every question is written new.
 - **Jeremy's IT Lab practice exams:** opinions split. Some say harder than Boson, one said not worth the time. **anecdote**
 - **Cisco U. exam review:** some say too easy. **anecdote**
 - **Official Cert Guide (Wendell Odom, Cisco Press), volumes 1 and 2, 2nd edition:** companion site has several hundred practice
-  questions; the book includes an exam topics cross-reference appendix. Useful for mapping topics to objectives and for citations
+  questions; the book includes an exam topics cross-reference appendix. Useful for mapping topics to objectives and for fact checking
   (paid). https://www.ciscopress.com/store/ccna-200-301-official-cert-guide-volume-1-9780138229702 **solid**
 
 ## 4. Free question sources and what to take from them (style only)
@@ -52,20 +52,20 @@ like, not for copying. The project rule is that every question is written new.
 - CBT Nuggets 10-question practice exam: https://cbtnuggets.com/blog/cbt-nuggets/ccna-10-question-practice-exam
 - Udemy has many paid practice sets; quality varies a lot and many have few ratings. Many call themselves "real exam questions",
   which usually means braindump content. **Avoid; do not use as a source.**
-- Braindump and "exam answers" sites (itexamanswers and similar) publish copied exam content. **Do not use or cite.**
+- Braindump and "exam answers" sites (itexamanswers and similar) publish copied exam content. **Do not use.**
 
 Use of these: read a few to learn how stems are worded and how distractors are built, then write original questions from the
 objective and public documentation.
 
-## 5. Free study sources worth citing (citations in explanations)
+## 5. Free sources for checking facts
 
-Candidates for the `citations` field. All are public, authoritative, and link-stable. To be checked one by one in the authoring
+All are public, authoritative, and link-stable. To be checked one by one in the authoring
 phase; this list is only a starting point.
 
 - Cisco documentation (cisco.com/c/en/us/support and docs): IOS command references and configuration guides.
 - IETF RFCs (rfc-editor.org): IPv4 (791), private addressing (1918), TCP (9293), UDP (768), OSPFv2 (2328), DHCP (2131),
   IPv6 addressing (4291), NTP (5905), syslog (5424), SNMP (3411 family), JSON (8259), REST context, NAT terminology (2663).
-- IEEE standards pages for 802.1Q, 802.1D/w, 802.3, 802.11 (some are paywalled; cite the public abstract).
+- IEEE standards pages for 802.1Q, 802.1D/w, 802.3, 802.11 (some are paywalled; use the public abstract).
 - Cisco Learning Network articles and the Cisco blog.
 
 ## 6. Community and video sources
