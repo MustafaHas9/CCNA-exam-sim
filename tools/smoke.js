@@ -23,6 +23,11 @@ async function run(name, type, options) {
   await click('Start');
   await shot('02-question');
   assert.match(await strip(), /Question 1 of 10/);
+  for (let i = 0; i < 10; i++) {
+    assert.ok(!(await page.locator('.pane').innerText()).includes('`'), 'raw backtick on screen');
+    if (i < 9) await click('Next');
+  }
+  for (let i = 0; i < 9; i++) await click('Previous');
   await page.keyboard.press('a');
   await click('Show Answer');
   await page.locator('.verdict').waitFor();
