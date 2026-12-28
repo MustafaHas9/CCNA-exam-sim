@@ -24,3 +24,6 @@
 | 20 | First question target is 600, split by domain weight | Owner's answer (4) |
 | 21 | Notes on questions in study mode, stored locally and in the backup | Achievable with local storage only |
 | 22 | JITL tags come from the public course outline | Owner's answer (1) |
+| 23 | UI direction: the exam-window replica (sample 5) is the base; the owner wants to improve it. The other four samples were rejected | Owner's pick, 2026-12-27 |
+| 24 | The sample is saved as `design/boson-style-sample.html` (one self-contained file, invented content). It is a starting point, not app code | So work can continue from any machine |
+| 25 | Exam mode forward only was inferred from the owner's "no dont" on going back; not yet explicitly confirmed | Confirm before building exam mode |
