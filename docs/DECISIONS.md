@@ -16,3 +16,11 @@
 | 12 | Four sample UIs (2 Impeccable, 2 taste), then choose or replicate Boson | Owner wants to see options before committing to a look |
 | 13 | Not on the website for now | Revisit after the app works |
 | 14 | Private GitHub repo `ccna-practice-exams` | The question bank is the valuable part |
+| 15 | Official Cisco v1.1 exam topics PDF is the source of truth for objectives | Scope and tagging must match what Cisco publishes |
+| 16 | The owner's CCNA textbook is the reference for facts and the model for writing style | Owner wants textbook-like, in-depth explanations |
+| 17 | Explanations are full walk-throughs: why right, why each wrong option is wrong, the concept | Owner wants to learn from every question |
+| 18 | Plain, natural language; no chatbot phrasing (WRITING-STYLE.md) | Owner's requirement for readability |
+| 19 | Exam mode is forward only and all-or-nothing; practice and study give partial credit | Owner's answers (2 and 3) |
+| 20 | First question target is 600, split by domain weight | Owner's answer (4) |
+| 21 | Notes on questions in study mode, stored locally and in the backup | Achievable with local storage only |
+| 22 | JITL tags come from the public course outline | Owner's answer (1) |

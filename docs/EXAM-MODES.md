@@ -15,18 +15,21 @@ Choose in order: mode, source, length, timer.
 
 - Strict: no feedback or explanation until the end.
 - Flag for review, review screen before finishing, End Exam with confirmation.
-- Navigation rules (free back/forward vs locked forward only) copy Boson's behaviour once the owner describes it. Default until then:
-  free navigation.
+- Forward only: once you move on, you cannot go back (owner decision). Flag marks a question for the end-of-exam summary only; it
+  cannot be reopened. If the owner's description of Boson says otherwise, revisit.
+- Multi-answer items are all-or-nothing in exam mode.
 - Score shown as percent and as an estimated scaled score. The scale and pass mark are estimates and are labelled as such.
 
 ## Study mode
 
 - Feedback and the full explanation right after each answer, with citations.
-- Can retry a question, flag it, or add a note.
+- Can retry a question, flag it, or add a note. Notes are plain text per question, stored in the browser with the other progress and
+  included in the backup file, so they survive a restore.
 - Timer optional.
 
 ## Both
 
 - Pause and resume; reload-safe.
-- Partial credit for multi-answer items is configurable (Boson-like all-or-nothing by default; confirm).
+- Partial credit: practice and study sessions give partial credit on multi-answer items (right picks minus wrong picks, floor 0);
+  exam mode is all-or-nothing. The results screen says which rule was used.
 - Results screen: score, per-domain bars, time per question, review list with filters (wrong, flagged, domain).

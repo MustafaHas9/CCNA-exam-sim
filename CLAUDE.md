@@ -14,7 +14,11 @@ Status: planning phase. Read `docs/PRD.md` and `docs/ROADMAP.md` before starting
   blueprint and cite public documentation for the explanation. See `docs/QUESTION-AUTHORING.md`.
 - **Every question maps to one blueprint objective** (for example `3.4`) and carries a plain-language explanation with at least one
   citation. A question with no objective or no citation does not ship.
-- **Only the exam v1.1 blueprint is in scope.** Do not add v2.0 topics.
+- **Only the exam v1.1 blueprint is in scope.** Do not add v2.0 topics. The official objectives are in `docs/OBJECTIVES.md` and
+  come from Cisco's v1.1 PDF; if they disagree with anything else in the repo, the PDF wins.
+- **The owner's CCNA textbook is the reference for facts and for writing style.** Check each explanation against it, and write in
+  its voice (see `docs/WRITING-STYLE.md`). Never copy its sentences, examples, figures or questions. Which book, and how it is
+  provided, is recorded in `docs/SOURCES.md`.
 - **No runtime network.** No fetch, no XHR, no CDN, no web fonts from a server. Everything is inlined into one HTML file.
 - **No dependencies at runtime.** A build script may use Node's standard library only.
 
@@ -25,7 +29,8 @@ Status: planning phase. Read `docs/PRD.md` and `docs/ROADMAP.md` before starting
 - Work on a branch, open a pull request, and merge only when the owner says so. The repo is private.
 - Write the question bank in reviewable batches; the owner spot-checks. Report any fact you are not sure of rather than guessing.
 - Prose that represents the owner's own work (README intro, about text) is drafted in chat for them to rewrite.
-- Keep scratch files outside the repo.
+- Keep scratch files outside the repo. Do not commit the textbook or any copy or excerpt of it (the repo is private, but it is
+  still not ours to store).
 
 ## Commands (planned, not built yet)
 

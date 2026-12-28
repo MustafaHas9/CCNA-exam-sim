@@ -2,7 +2,7 @@
 
 ## Originality
 
-- Write every question from the blueprint objective and public documentation. Never copy or paraphrase Boson, Cisco, JITL,
+- Write every question from the blueprint objective, the owner's textbook for facts, and public documentation. Never copy or paraphrase Boson, Cisco, JITL,
   braindump or forum questions. If a question feels remembered rather than written, rewrite it.
 - Do not reproduce JITL course content. The `jitlDay` field is only a tag.
 
@@ -21,12 +21,26 @@
 
 1 recall, 2 understanding, 3 applied (typical exam item), 4 multi-step or troubleshooting. Aim for most of the bank at 2 and 3.
 
-## Explanation (plain language)
+## Explanation
 
-- Short sentences, simple words, define any acronym on first use.
-- First say why the right answer is right, then one line on why each wrong option is wrong.
-- Add a "Remember" line when there is a rule of thumb.
-- End with the objective (for example "Objective 3.4") and the citations.
+Explanations are the main value of the app. They are in-depth and worth reading, in the voice of the owner's textbook (see
+[WRITING-STYLE.md](WRITING-STYLE.md)), not a one-line "because". Length follows the question: a simple recall item gets a short
+paragraph; a multi-step item gets a walk-through.
+
+Every explanation has these parts, in this order:
+
+1. **The answer and the reasoning:** why the correct answer is correct, step by step, with any working shown (for example the
+   subnet math or the route lookup).
+2. **Why each wrong option is wrong:** one entry per option, naming the specific fact that rules it out. When an option is true
+   but answers a different question, say so.
+3. **The concept behind it:** a short textbook-style passage on the idea, so the reader learns the topic and not only this item.
+4. **Remember:** a rule of thumb, only when there is a good one.
+5. **Objective and references:** the objective number and the citations.
+
+The old guideline below still holds for wording:
+
+- Plain wording, define any acronym on first use, no filler. See WRITING-STYLE.md.
+- Never mention "the textbook" or "the exam" as a source of authority inside an explanation; cite the public reference.
 
 ## Citations
 
