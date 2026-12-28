@@ -22,7 +22,7 @@ async function run(name, type, options) {
   await shot('01-start');
   await click('Start');
   await shot('02-question');
-  assert.match(await strip(), /Question 1 of 6/);
+  assert.match(await strip(), /Question 1 of 10/);
   await page.keyboard.press('a');
   await click('Show Answer');
   await page.locator('.verdict').waitFor();
@@ -37,13 +37,13 @@ async function run(name, type, options) {
   await page.locator('#mark').check();
   await click('Next');
   await click('Previous');
-  assert.match(await strip(), /Question 1 of 6/);
+  assert.match(await strip(), /Question 1 of 10/);
   await page.reload();
   await click('Resume');
   assert.strictEqual(await page.locator('#mark').isChecked(), true);
   await click('Question Review');
   await shot('04-review');
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 10; i++) {
     await page.locator('.grid button').nth(i).click();
     if (await page.locator('svg.exhibit').count()) await shot('05-exhibit');
     await click('Question Review');
