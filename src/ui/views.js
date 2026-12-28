@@ -37,7 +37,7 @@ define('ui/views', ['util/dom', 'ui/graphics', 'content/blueprint', 'analytics/s
         // A locked input stays clearly ticked: disabling it would grey out the reader's own choice.
         if (shown) { input.setAttribute('aria-disabled', 'true'); input.addEventListener('click', function (e) { e.preventDefault(); }); }
         return { id: id, letter: letter, node: h('label', { class: 'opt' + (shown ? ' locked' : '') + (shown && q.answer.indexOf(id) >= 0 ? ' answer' : '') },
-          [h('span', { class: 'k' }, letter + '.'), input, h('span', { class: 't' }, o.text)]) };
+          [h('span', { class: 'k' }, letter + '.'), input, h('span', { class: 't' }, o.text.replace(/`/g, ''))]) };
       });
       var kids = [
         h('p', { class: 'stem' }, rich(q.stem).concat('  ' + (multi ? '(Select ' + q.pick + ' choices.)' : '(Select the best answer.)'))),

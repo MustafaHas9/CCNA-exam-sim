@@ -42,7 +42,7 @@ define('ui/graphics', ['util/dom'], function (dom) {
         n.sub ? s('text', { y: low ? 50 : -29, 'text-anchor': 'middle', class: 'lbl-sub' }, n.sub) : null
       ])));
     });
-    return s('svg', { class: 'exhibit', viewBox: '0 0 480 240', role: 'img', 'aria-label': ex.label }, kids);
+    return s('svg', { class: 'exhibit', viewBox: '0 0 480 ' + (Math.max.apply(null, ex.nodes.map(function (n) { return n.y; })) + 60), role: 'img', 'aria-label': ex.label }, kids);
   }
   return { icon: icon, exhibit: exhibit };
 });
