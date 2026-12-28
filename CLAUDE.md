@@ -4,7 +4,7 @@ Offline single-file practice exam simulator for the CCNA 200-301 **v1.1** exam (
 target). Plain JavaScript, no packages, no runtime dependencies, opens from `file://`. The owner is studying for the exam, so
 technical accuracy of every question and explanation matters more than features.
 
-Status: foundation and UI built; first batch of 30 written, awaiting the owner's review. Read `docs/PRD.md` and `docs/ROADMAP.md` before starting anything larger than a small fix.
+Status: foundation and UI built; question batches 02 onward await the owner's spot-check (batch 01 is reviewed). Read `docs/PRD.md` and `docs/ROADMAP.md` before starting anything larger than a small fix.
 
 ## Hard rules
 

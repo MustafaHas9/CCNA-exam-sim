@@ -68,7 +68,7 @@ define('content/batch-07', [], function () {
       ['169.254.0.0/16 is not a public range.', 'Administrators do not normally assign link-local addresses.', 'A DNS failure does not change the IP address.']],
     ['1.11-0301', 2, 'Which channels are the nonoverlapping 20-MHz channels usually used in the 2.4-GHz band in North America?', ['1, 6 and 11', '1, 2 and 3', '2, 7 and 12', '5, 10 and 15'], 'a',
       ['Channels 1, 6 and 11 do not overlap.', 'Neighboring access points should use different channels from this set to limit interference.'],
-      ['Adjacent channel numbers overlap heavily.', 'Channel 12 is not permitted in North America.', 'Channel 15 does not exist in this band.']],
+      ['Adjacent channel numbers overlap heavily.', 'Channel 12 is not normally used in North America, and channels 2 and 7 overlap channels 1 and 6.', 'Channel 15 does not exist in this band.']],
     ['1.11-0302', 2, 'What does a service set identifier (SSID) identify?', ['the name of a wireless network', 'the MAC address of an access point radio', 'the encryption key', 'the radio channel'], 'a',
       ['The SSID is the name of the wireless network.', 'The MAC address that identifies a particular basic service set on an AP is called the BSSID.'],
       ['That is the BSSID.', 'The key is configured separately.', 'The channel is a radio setting.']],
