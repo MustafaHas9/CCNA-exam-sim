@@ -15,7 +15,7 @@
 | 11 | Progress in browser storage with backup download and restore | Same approach as the CLI trainer |
 | 12 | Four sample UIs (2 Impeccable, 2 taste), then choose or replicate Boson | Owner wants to see options before committing to a look |
 | 13 | Not on the website for now | Revisit after the app works |
-| 14 | Private GitHub repo `ccna-practice-exams` | The question bank is the valuable part |
+| 14 | Public GitHub repo `CCNA-exam-sim` (was planned as private; changed 2026-12-27) | Owner chose to keep it public for now |
 | 15 | Official Cisco v1.1 exam topics PDF is the source of truth for objectives | Scope and tagging must match what Cisco publishes |
 | 16 | The owner's CCNA textbook is the reference for facts and the model for writing style | Owner wants textbook-like, in-depth explanations |
 | 17 | Explanations are full walk-throughs: why right, why each wrong option is wrong, the concept | Owner wants to learn from every question |

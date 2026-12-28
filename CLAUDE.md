@@ -26,11 +26,11 @@ Status: planning phase. Read `docs/PRD.md` and `docs/ROADMAP.md` before starting
 
 - Private env notes live in `/home/mhasnain/projects/CLAUDE.md` (outside any repo). Never put the owner's email, IPs, usernames or
   Windows paths in this repo.
-- Work on a branch, open a pull request, and merge only when the owner says so. The repo is private.
+- Work on a branch, open a pull request, and merge only when the owner says so. The repo is public (GitHub MustafaHas9/CCNA-exam-sim), so everything committed is public.
 - Write the question bank in reviewable batches; the owner spot-checks. Report any fact you are not sure of rather than guessing.
 - Prose that represents the owner's own work (README intro, about text) is drafted in chat for them to rewrite.
-- Keep scratch files outside the repo. Do not commit the textbook or any copy or excerpt of it (the repo is private, but it is
-  still not ours to store).
+- Keep scratch files outside the repo. Do not commit the textbook or any copy or excerpt of it (the repo is public, and it is
+  not ours to store).
 
 ## Commands (planned, not built yet)
 
