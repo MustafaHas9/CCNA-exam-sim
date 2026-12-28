@@ -1,0 +1,36 @@
+# CCNA Practice Exams
+
+Offline single-file practice exam simulator for the CCNA 200-301 **v1.1** exam (last v1.1 test date 2 Feb 2027; v2.0 is not a
+target). Plain JavaScript, no packages, no runtime dependencies, opens from `file://`. The owner is studying for the exam, so
+technical accuracy of every question and explanation matters more than features.
+
+Status: planning phase. Read `docs/PRD.md` and `docs/ROADMAP.md` before starting anything larger than a small fix.
+
+## Hard rules
+
+- **No CLI simulation.** No terminal, no simulated devices, no hands-on tasks. Questions *about* commands and show output are fine
+  when they meet an exam objective; they are ordinary questions with the output shown as text.
+- **Every question is original.** Never copy from Boson, Cisco, Jeremy's IT Lab, braindumps or any other source. Write from the
+  blueprint and cite public documentation for the explanation. See `docs/QUESTION-AUTHORING.md`.
+- **Every question maps to one blueprint objective** (for example `3.4`) and carries a plain-language explanation with at least one
+  citation. A question with no objective or no citation does not ship.
+- **Only the exam v1.1 blueprint is in scope.** Do not add v2.0 topics.
+- **No runtime network.** No fetch, no XHR, no CDN, no web fonts from a server. Everything is inlined into one HTML file.
+- **No dependencies at runtime.** A build script may use Node's standard library only.
+
+## Working agreements
+
+- Private env notes live in `/home/mhasnain/projects/CLAUDE.md` (outside any repo). Never put the owner's email, IPs, usernames or
+  Windows paths in this repo.
+- Work on a branch, open a pull request, and merge only when the owner says so. The repo is private.
+- Write the question bank in reviewable batches; the owner spot-checks. Report any fact you are not sure of rather than guessing.
+- Prose that represents the owner's own work (README intro, about text) is drafted in chat for them to rewrite.
+- Keep scratch files outside the repo.
+
+## Commands (planned, not built yet)
+
+```
+node tools/build.js         # writes dist/ccna-practice-exams.html (dist/ is gitignored)
+node tools/validate.js      # checks every question against the schema and the blueprint
+node tools/test.js          # unit tests
+```
