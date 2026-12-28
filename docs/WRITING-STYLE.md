@@ -45,3 +45,10 @@ beyond a few words). Then match them.
 > **The idea behind it.** A routing table can hold several routes that all match one destination. ...
 >
 > **Remember.** Longest prefix first; administrative distance only breaks ties between routes of the same length.
+
+## Notes from Jeremy's IT Lab, Day 1 video (transcript read 2026-12-27)
+
+Only Day 1 was read, and it has no Boson question. Pattern of its quiz questions: he reads the stem, reads each option aloud,
+says to pause the video, then gives the answer and goes through each option with one short reason for each wrong one, and ends by
+restating the correct one. Our explanations keep that order (answer, why each wrong one is wrong, restate) in a fuller textbook
+voice. Other days may include Boson questions and are still to be read.

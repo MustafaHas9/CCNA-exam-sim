@@ -45,3 +45,13 @@ layout shell:
 5. Exam-window replica: classic desktop exam window with the bottom icon toolbar, from the owner's screenshot.
 
 The owner chooses one (or a mix). The mockup code is throwaway.
+
+## Decision (2026-12-27)
+
+The owner reviewed all five samples and did not like any of the four designed ones (Patch Panel, Textbook, Switchboard,
+Directory). The exam-window replica (sample 5) is the base, with improvements to follow. Its file is kept at
+`design/boson-style-sample.html`. More Boson screenshots are still to come; the owner will say which parts to change.
+The other four are not kept in the repo.
+
+Still required of any design: Cisco-style network symbols in diagrams (original drawings, not Cisco's files), all CLI text as
+selectable Cisco IOS text with prompts, no vendor name or logo, and every rate shown with its counts.
