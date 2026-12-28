@@ -54,7 +54,7 @@ define('ui/views', ['util/dom', 'ui/graphics', 'content/blueprint', 'analytics/s
           h('h2', {}, 'Explanation:'),
           q.explanation.map(block),
           wrong.map(function (o) { return block(q.why[o.id]); }),
-          h('p', { class: 'objective' }, 'Objective ' + q.objective + ', ' + bp.objectives.filter(function (o) { return o.id === q.objective; })[0].title)
+          h('p', { class: 'objective' }, 'Objective ' + q.objective + ', ' + bp.objectives.filter(function (o) { return o.id === q.objective; })[0].title + '. Question ' + q.id)
         ]));
       }
       return kids;
