@@ -1,12 +1,12 @@
 /* A classic desktop exam window that fills the browser, matched to the owner's reference screenshots. */
 :root{
-  --chrome:#f0f0f0; --band-a:#f6f6f6; --band-b:#dcdcdc; --frame:#ababab; --line:#c8c8c8; --pane:#fff; --ink:#1a1a1a; --ink-2:#555;
+  --chrome:#f0f0f0; --band-a:#f6f6f6; --band-b:#dcdcdc; --frame:#ababab; --line:#c8c8c8; --pane:#fff; --ink:#1a1a1a; --ink-2:#555; --code:#2e2e2e;
   --mark:#ffef00; --mark-ink:#111; --good:#0a7a12; --bad:#b3140f; --hover:#cde8ff; --accent:#1c5a99; --sym:#1f4f86;
   --sans:Tahoma,"Segoe UI",Verdana,"DejaVu Sans",sans-serif; --mono:"Courier New",Courier,"Liberation Mono",monospace;
   color-scheme:light;
 }
 :root[data-theme=dark]{
-  --chrome:#2b2d30; --band-a:#35383c; --band-b:#2b2d30; --frame:#55595f; --line:#46494e; --pane:#1b1d1f; --ink:#e8e8e8; --ink-2:#b4b7bb;
+  --chrome:#2b2d30; --band-a:#35383c; --band-b:#2b2d30; --frame:#55595f; --line:#46494e; --pane:#1b1d1f; --ink:#e8e8e8; --ink-2:#b4b7bb; --code:#d6d8da;
   --mark:#6b5d00; --mark-ink:#fff; --good:#5fd06a; --bad:#ff7d76; --hover:#24455f; --accent:#8cc2f5; --sym:#3f77b5;
   color-scheme:dark;
 }
@@ -38,7 +38,7 @@ button:disabled{cursor:default}
 .pane{flex:1;min-height:0;overflow:auto;padding:6px 14px 24px}
 .pane:focus{outline:none}
 .stem{margin:0 0 18px;font-size:17px}
-pre.ios{margin:0 0 18px;font:400 15px/1.15 var(--mono);color:var(--ink-2);overflow-x:auto;white-space:pre}
+pre.ios{margin:0 0 18px;font:400 17px/1.25 var(--mono);color:var(--code);overflow-x:auto;white-space:pre}
 svg.exhibit{display:block;width:100%;max-width:440px;height:auto;margin:0 0 18px}
 svg.exhibit .lbl{font:700 14px var(--sans);fill:var(--ink)}
 svg.exhibit .lbl-sub{font:11px var(--sans);fill:var(--ink-2)}
@@ -96,6 +96,7 @@ dialog .row{justify-content:flex-end;margin:10px 0 0}
   .tb svg{width:24px;height:24px}
   .frame{margin:2px 2px 4px}
   .stem,.opt{font-size:16px}
+  pre.ios{font-size:15px}
   .bar{width:80px}
 }
 @media print{
