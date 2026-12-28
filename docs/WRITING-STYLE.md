@@ -62,7 +62,7 @@ worse than being short.
 
 1. Run the validator and clear its warnings.
 2. Read three explanations aloud. Rewrite anything a person would not say to a colleague.
-3. Check every claim against the book and the citation.
+3. Check every claim against the book or Cisco documentation.
 4. Confirm each wrong option has a specific reason.
 
 ## Notes from Jeremy's IT Lab, Day 1 video (transcript read 2026-12-27)

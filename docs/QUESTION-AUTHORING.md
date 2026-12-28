@@ -24,22 +24,20 @@
 ## Explanation
 
 Explanations are the main value of the app. Their voice and layout are set in [WRITING-STYLE.md](WRITING-STYLE.md): plain
-paragraphs covering why the answer is correct, the background, and why each wrong option is wrong. The app adds the references and
-objective underneath.
+paragraphs covering why the answer is correct, the background, and why each wrong option is wrong. The app adds the objective
+underneath.
 
-## Citations
+## Checking facts
 
-- Every question has at least one citation to public, authoritative documentation: Cisco documentation (cisco.com), IETF RFCs,
-  IEEE standards, or vendor-neutral references.
-- A citation is a title plus a URL, and where possible the section. Use stable URLs.
-- Citations are checked in the research and review steps. If no authoritative source can be found, the claim is dropped or the
-  question is rewritten.
-- Do not cite braindumps, forums or paid courses.
+- No citations or reference links are stored or shown.
+- Check facts against the textbook. Where it does not cover a topic, or anything is uncertain, check Cisco documentation or the
+  RFC. Do not rely on braindumps or forums.
+- If a fact cannot be confirmed, drop it or rewrite the question, and tell the owner.
 
 ## Review workflow
 
 1. Author a batch (about 25 to 50 questions) per objective or domain.
-2. Validator runs: schema, objective exists, citation present, no duplicate stems, answer index valid.
+2. Validator runs: schema, objective exists, no duplicate stems, answer index valid.
 3. Owner spot-checks a sample and flags errors. Anything found wrong triggers a recheck of that whole batch.
 4. Merge only reviewed batches. Record the review in the batch file header.
 

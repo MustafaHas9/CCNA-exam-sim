@@ -19,7 +19,6 @@ for (const q of questions) {
   if (q.answer.some((a) => !options.includes(a))) bad('answer is not an option');
   for (const o of options) if (!q.answer.includes(o) && !q.why[o]) bad(`option ${o} has no reason`);
   if (!q.explanation.length) bad('no explanation');
-  if (!q.citations.length || q.citations.some((c) => !c.title || !/^https:\/\//.test(c.url))) bad('missing or bad citation');
 }
 // Wording from docs/WRITING-STYLE.md. These are warnings: read each one and rewrite it unless it is right.
 const WORDING = [/\u2014/, / \u2013 | -- /, /\b(it'?s (important|worth)( to)? not(e|ing)|keep in mind|essentially|ultimately|in summary|in conclusion)\b/i,

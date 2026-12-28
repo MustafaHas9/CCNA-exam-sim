@@ -2,7 +2,7 @@
 
 0. **Planning (now):** repo, these documents, owner's answers to the open questions.
 1. **Research:** confirm the v1.1 objective list and exam facts from Cisco; collect the JITL day list; study the owner's description
-   of Boson; choose citation sources per domain. Output: finalised EXAM-BLUEPRINT.md and docs/JITL-DAYS.md.
+   of Boson; choose fact-checking sources per domain. Output: finalised EXAM-BLUEPRINT.md and docs/JITL-DAYS.md.
 2. **Sample UIs:** four mockups (2 Impeccable, 2 taste) of builder, question, results and analytics screens. Owner chooses.
 3. **Foundation:** build script, loader, store, question schema, validator, session engine, scoring, minimal UI. First small
    question batch (about 30) to prove the whole loop.

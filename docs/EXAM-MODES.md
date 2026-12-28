@@ -22,7 +22,7 @@ Choose in order: mode, source, length, timer.
 
 ## Study mode
 
-- Feedback and the full explanation right after each answer, with citations.
+- Feedback and the full explanation right after each answer.
 - Can retry a question, flag it, or add a note. Notes are plain text per question, stored in the browser with the other progress and
   included in the backup file, so they survive a restore.
 - Timer optional.

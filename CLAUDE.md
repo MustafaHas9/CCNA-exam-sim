@@ -11,9 +11,11 @@ Status: foundation and UI built; question bank not started (`src/content/questio
 - **No CLI simulation.** No terminal, no simulated devices, no hands-on tasks. Questions *about* commands and show output are fine
   when they meet an exam objective; they are ordinary questions with the output shown as text.
 - **Every question is original.** Never copy from Boson, Cisco, Jeremy's IT Lab, braindumps or any other source. Write from the
-  blueprint and cite public documentation for the explanation. See `docs/QUESTION-AUTHORING.md`.
-- **Every question maps to one blueprint objective** (for example `3.4`) and carries a plain-language explanation with at least one
-  citation. A question with no objective or no citation does not ship.
+  blueprint. See `docs/QUESTION-AUTHORING.md`.
+- **Every question maps to one blueprint objective** (for example `3.4`) and carries a plain-language explanation. Questions
+  carry no citations or reference links (owner decision).
+- **Accuracy comes first.** If you are not sure of a fact, check the textbook and Cisco documentation or the RFC before writing
+  it. If it still cannot be confirmed, leave it out and tell the owner.
 - **Only the exam v1.1 blueprint is in scope.** Do not add v2.0 topics. The official objectives are in `docs/OBJECTIVES.md` and
   come from Cisco's v1.1 PDF; if they disagree with anything else in the repo, the PDF wins.
 - **The owner's CCNA textbook is the reference for facts and for writing style.** Check each explanation against it, and write in
