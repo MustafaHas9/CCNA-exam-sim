@@ -18,9 +18,11 @@ fetching, since the app must run from `file://`). The build inlines them.
   options: [ {id:"a", text:"..."} ],   // for dragdrop: items and targets
   answer: ["b"],             // ids; ordered ids for dragdrop-order; pairs for match
   pick: 1,                   // how many to choose (multi)
-  explanation: "plain language, short sentences",
-  why: { a: "why wrong", c: "why wrong" },
+  explanation: "why the answer is right, with working; then the concept, textbook style",
+  why: { a: "why wrong", c: "why wrong" },   // one entry per wrong option
   citations: [ {title:"...", url:"https://..."} ],
+  chapter: "short pointer into the owner's textbook, title and chapter name only",
+  related: false,            // true if the topic is outside the 53 objectives but related
   batch: "2027-01-b03",      // authoring batch, for review tracking
   reviewed: false
 }
@@ -44,7 +46,7 @@ Testlet: `{ type:"testlet", scenario:"text/code", items:[ question, ... ] }` (la
 ## Progress (localStorage, key `ccnaPracticeExams.v1`)
 
 ```
-{ version:1, sessions:[...], flagged:[qid], settings:{...}, optionShuffleSeed }
+{ version:1, sessions:[...], flagged:[qid], notes:{ qid:"text" }, settings:{...}, optionShuffleSeed }
 ```
 
 - Every write is versioned; a migration function runs on load.

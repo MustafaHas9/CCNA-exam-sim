@@ -15,11 +15,14 @@ every answer, and analytics that show which exam domains and objectives are weak
 | File | What it holds |
 | --- | --- |
 | [docs/PRD.md](docs/PRD.md) | What we are building and why: goals, non-goals, features, requirements |
+| [docs/OBJECTIVES.md](docs/OBJECTIVES.md) | The official v1.1 objectives (source of truth), with the link to Cisco's PDF |
 | [docs/EXAM-BLUEPRINT.md](docs/EXAM-BLUEPRINT.md) | The 200-301 v1.1 domains, weights, and how the bank maps to them |
 | [docs/QUESTION-AUTHORING.md](docs/QUESTION-AUTHORING.md) | Rules for writing questions, explanations and citations |
 | [docs/DATA-MODEL.md](docs/DATA-MODEL.md) | Question, attempt and progress formats |
 | [docs/EXAM-MODES.md](docs/EXAM-MODES.md) | Exam mode, study mode, custom sessions, scoring |
 | [docs/ANALYTICS.md](docs/ANALYTICS.md) | The performance tab: what is measured and shown |
+| [docs/RESEARCH.md](docs/RESEARCH.md) | Web research: official facts, practice exam products, communities, citation sources |
+| [docs/JITL-DAYS.md](docs/JITL-DAYS.md) | Jeremy's IT Lab day list used for tagging (not yet collected) |
 | [docs/UI-DIRECTION.md](docs/UI-DIRECTION.md) | The four sample UIs and how the final look is chosen |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Build, file layout, storage and constraints |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Decisions made so far, with the reason |
