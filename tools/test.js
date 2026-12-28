@@ -36,6 +36,8 @@ test('grading counts blanks as wrong', () => {
 });
 test('selection has no repeats and respects the source', () => {
   const all = select.choose(questions, 100, { kind: 'all' }, {}, rand.make(3));
-  assert.strictEqual(new Set(all.map((q) => q.id)).size, questions.length);
+  assert.strictEqual(all.length, 100);
+  assert.strictEqual(new Set(all.map((q) => q.id)).size, 100);
+  assert.strictEqual(all.filter((q) => q.domain === 3).length, 25);
   assert.ok(select.pool(questions, { kind: 'domain', id: '1' }, {}, []).every((q) => q.domain === 1));
 });
