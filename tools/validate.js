@@ -14,6 +14,7 @@ for (const q of questions) {
   stems.add(stem);
   if (!objectives.has(q.objective)) bad('unknown objective ' + q.objective);
   if (!['single', 'multi'].includes(q.type)) bad('unsupported type ' + q.type);
+  if (q.spare !== 0) bad('number of reasons does not match the wrong options');
   if (q.answer.length !== q.pick || (q.type === 'single') !== (q.pick === 1)) bad('pick, type and answer disagree');
   if (options.length > 6 || new Set(options).size !== options.length) bad('bad option ids');
   if (q.answer.some((a) => !options.includes(a))) bad('answer is not an option');
@@ -34,4 +35,6 @@ for (const q of questions) {
 }
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 if (warnings) console.warn(`${warnings} wording warnings`);
-console.log(`${questions.length} questions valid`);
+const per = [1, 2, 3, 4, 5, 6].map((d) => questions.filter((q) => q.domain === d).length);
+const missing = [...objectives].filter((o) => !questions.some((q) => q.objective === o));
+console.log(`${questions.length} questions valid. By domain: ${per.join(', ')}. Objectives with none: ${missing.join(' ') || 'none'}`);
