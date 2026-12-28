@@ -9,14 +9,11 @@ Order of authority when facts differ:
 
 ## The textbook
 
-Received 2026-12-27, stored outside the repo at `reference/CCNA.pdf` (1095 pages).
+Kept in `reference/` in the project folder, which is gitignored.
 
-- It is **CCNA 200-301 Official Cert Guide, Volume 1**, Wendell Odom, Cisco Press, **1st edition, copyright 2020**
-  (ISBN 978-0-13-579273-5).
-- That is the v1.0-era edition, not the 2024 2nd edition. It is Volume 1 only. Differences to handle:
-  - Volume 2 is missing, so the topics it covers (much of IP services, security, wireless, automation) have no textbook reference.
-  - The v1.1 additions (generative AI and machine learning, cloud network management) are not in it.
-  - Some v1.0 wording and topic scope differs from the v1.1 objectives.
+- **CCNA 200-301 Official Cert Guide, Volume 1**, Wendell Odom, Cisco Press, **2nd edition, copyright 2024**
+  (ISBN 978-0-13-822963-4).
+- It is Volume 1 only. Topics in Volume 2 (much of IP services, security and automation) have no textbook reference.
 - Rule: use it for facts, style and chapter pointers where it covers an objective. Where it does not, or where it differs from the
   v1.1 PDF, the v1.1 PDF and Cisco documentation decide, and the difference is reported to the owner.
 
@@ -24,7 +21,7 @@ How it is read: text is extracted with a scratch tool outside the repo; pages ar
 
 ## Boson reference image
 
-`reference/images.jpg` is a small screenshot of an older Boson ExSim window (CCNA 640-802 era). It shows the
+Screenshots of Boson ExSim-Max for 200-301 are in `reference/`. They show the
 layout (title bar, question counter with percent correct, mark for review, lettered options, a Correct/Explanation panel, and a
 bottom toolbar with Previous, Next, Show Answer, Notes, Print, Review Marked, End and Grade). The owner will supply more
 screenshots. Used for look, flow and the shape of explanations only.

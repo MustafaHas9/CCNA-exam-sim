@@ -3,7 +3,7 @@
 An offline, single-file practice exam simulator for the Cisco CCNA 200-301 **v1.1** exam. Open one HTML file in a browser on a
 fresh computer: no install, no Python, no packages, no internet. It is the question-bank companion to the CCNA CLI Trainer.
 
-Status: planning. No code yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
+Status: the app and its screens work; the question bank is not written yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## What it is for
 

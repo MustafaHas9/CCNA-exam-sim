@@ -3,3 +3,6 @@ node_modules/
 .DS_Store
 *.log
 .claude/
+
+# Private study resources (textbook, screenshots, notes). Never commit.
+reference/

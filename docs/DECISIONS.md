@@ -27,3 +27,4 @@
 | 23 | UI direction: the exam-window replica (sample 5) is the base; the owner wants to improve it. The other four samples were rejected | Owner's pick, 2026-12-27 |
 | 24 | The sample is saved as `design/boson-style-sample.html` (one self-contained file, invented content). It is a starting point, not app code | So work can continue from any machine |
 | 25 | Exam mode forward only was inferred from the owner's "no dont" on going back; not yet explicitly confirmed | Confirm before building exam mode |
+| 26 | Voice and explanation layout follow Boson ExSim: plain paragraphs, no sub-headings or option letters, few em dashes | Owner found earlier question wording unnatural |

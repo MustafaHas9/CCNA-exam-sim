@@ -4,7 +4,7 @@ Offline single-file practice exam simulator for the CCNA 200-301 **v1.1** exam (
 target). Plain JavaScript, no packages, no runtime dependencies, opens from `file://`. The owner is studying for the exam, so
 technical accuracy of every question and explanation matters more than features.
 
-Status: planning phase. Read `docs/PRD.md` and `docs/ROADMAP.md` before starting anything larger than a small fix.
+Status: foundation and UI built; question bank not started (`src/content/questions/samples.js` is placeholder content). Read `docs/PRD.md` and `docs/ROADMAP.md` before starting anything larger than a small fix.
 
 ## Hard rules
 
@@ -32,10 +32,11 @@ Status: planning phase. Read `docs/PRD.md` and `docs/ROADMAP.md` before starting
 - Keep scratch files outside the repo. Do not commit the textbook or any copy or excerpt of it (the repo is public, and it is
   not ours to store).
 
-## Commands (planned, not built yet)
+## Commands
 
 ```
 node tools/build.js         # writes dist/ccna-practice-exams.html (dist/ is gitignored)
 node tools/validate.js      # checks every question against the schema and the blueprint
 node tools/test.js          # unit tests
+node tools/smoke.js [dir]   # browser test after a build; needs Playwright (global install, set NODE_PATH)
 ```

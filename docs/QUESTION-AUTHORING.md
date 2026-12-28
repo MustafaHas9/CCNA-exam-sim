@@ -23,24 +23,9 @@
 
 ## Explanation
 
-Explanations are the main value of the app. They are in-depth and worth reading, in the voice of the owner's textbook (see
-[WRITING-STYLE.md](WRITING-STYLE.md)), not a one-line "because". Length follows the question: a simple recall item gets a short
-paragraph; a multi-step item gets a walk-through.
-
-Every explanation has these parts, in this order:
-
-1. **The answer and the reasoning:** why the correct answer is correct, step by step, with any working shown (for example the
-   subnet math or the route lookup).
-2. **Why each wrong option is wrong:** one entry per option, naming the specific fact that rules it out. When an option is true
-   but answers a different question, say so.
-3. **The concept behind it:** a short textbook-style passage on the idea, so the reader learns the topic and not only this item.
-4. **Remember:** a rule of thumb, only when there is a good one.
-5. **Objective and references:** the objective number and the citations.
-
-The old guideline below still holds for wording:
-
-- Plain wording, define any acronym on first use, no filler. See WRITING-STYLE.md.
-- Never mention "the textbook" or "the exam" as a source of authority inside an explanation; cite the public reference.
+Explanations are the main value of the app. Their voice and layout are set in [WRITING-STYLE.md](WRITING-STYLE.md): plain
+paragraphs covering why the answer is correct, the background, and why each wrong option is wrong. The app adds the references and
+objective underneath.
 
 ## Citations
 
