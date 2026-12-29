@@ -16,6 +16,12 @@ End Exam, and calm review screens. The owner will describe Boson's interface lat
    replica can be a fifth option.
 3. The chosen design becomes the real UI; mockup code is throwaway and kept outside the app source.
 
+## Built UI (2026-12-27)
+
+The app now follows the owner's Boson screenshots: the window fills the browser, white question pane, native radio buttons and
+checkboxes, correct answers highlighted yellow, grey toolbar with centred icons. Command output is grey Courier on white, as in
+the screenshots, which replaces the dark terminal block asked for below. No vendor name, logo or wording.
+
 ## Constraints on any design
 
 - Works at 1280 and 1920 wide and on a phone; fully keyboard operable; visible focus; light and dark.
@@ -34,7 +40,7 @@ End Exam, and calm review screens. The owner will describe Boson's interface lat
 
 ## Sample status (2026-12-27)
 
-Five samples were built outside this repo in `ccna-ui-samples/` (sources in `src/`, built single files in
+Five samples were built outside this repo (sources in `src/`, built single files in
 `dist/`). They share invented content (one original OSPF question, fake results and analytics) and differ in visual system and
 layout shell:
 

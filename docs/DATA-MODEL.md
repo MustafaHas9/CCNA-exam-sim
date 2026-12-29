@@ -20,8 +20,6 @@ fetching, since the app must run from `file://`). The build inlines them.
   pick: 1,                   // how many to choose (multi)
   explanation: "why the answer is right, with working; then the concept, textbook style",
   why: { a: "why wrong", c: "why wrong" },   // one entry per wrong option
-  citations: [ {title:"...", url:"https://..."} ],
-  chapter: "short pointer into the owner's textbook, title and chapter name only",
   related: false,            // true if the topic is outside the 53 objectives but related
   batch: "2027-01-b03",      // authoring batch, for review tracking
   reviewed: false

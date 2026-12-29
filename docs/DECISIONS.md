@@ -10,7 +10,7 @@
 | 6 | Two modes, exam and study | Strict simulation and learning are both needed |
 | 7 | Question types: single, multi, drag-and-drop first; scenario types later | Matches the exam; scenarios come once the core works |
 | 8 | No CLI simulation. Command and show-output questions are allowed as normal questions | The CLI trainer covers hands-on; these questions are still on the objectives |
-| 9 | Explanations in simple language with citations and the objective | Owner wants to learn from every answer and verify it |
+| 9 | Explanations in simple language with the objective | Owner wants to learn from every answer |
 | 10 | Analytics tab by domain, objective and JITL day | Show where to focus, weighted by exam impact |
 | 11 | Progress in browser storage with backup download and restore | Same approach as the CLI trainer |
 | 12 | Four sample UIs (2 Impeccable, 2 taste), then choose or replicate Boson | Owner wants to see options before committing to a look |
@@ -27,3 +27,5 @@
 | 23 | UI direction: the exam-window replica (sample 5) is the base; the owner wants to improve it. The other four samples were rejected | Owner's pick, 2026-12-27 |
 | 24 | The sample is saved as `design/boson-style-sample.html` (one self-contained file, invented content). It is a starting point, not app code | So work can continue from any machine |
 | 25 | Exam mode forward only was inferred from the owner's "no dont" on going back; not yet explicitly confirmed | Confirm before building exam mode |
+| 26 | Voice and explanation layout follow Boson ExSim: plain paragraphs, no sub-headings or option letters, few em dashes | Owner found earlier question wording unnatural |
+| 27 | No citations or reference links. Facts are checked while writing against the textbook, Cisco documentation and RFCs | Owner cares that the information is accurate, not that it is cited |
