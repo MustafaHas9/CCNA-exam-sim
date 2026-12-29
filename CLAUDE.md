@@ -27,7 +27,7 @@ spot-check (batch 01 is reviewed), and an AI agent has blind-solved batches 16 t
 
 ## Working agreements
 
-- Private env notes live in `/home/mhasnain/projects/CLAUDE.md` (outside any repo). Never put the owner's email, IPs, usernames or
+- Private env notes are kept outside any repo. Never put the owner's email, IPs, usernames, home folder paths or
   Windows paths in this repo.
 - `docs/QUESTION-AUTHORING.md` is the generation and validation guide, and `docs/COVERAGE.md` shows what is left to write.
 - Target bank: 600 questions (domains 120, 120, 150, 60, 90, 60), 20% easy, 45% moderate, 35% hard, 120 reserved for benchmark
