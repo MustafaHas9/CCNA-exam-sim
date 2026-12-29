@@ -39,9 +39,15 @@ button:disabled{cursor:default}
 .pane:focus{outline:none}
 .stem{margin:0 0 18px;font-size:17px}
 pre.ios{margin:0 0 18px;font:400 17px/1.25 var(--mono);color:var(--code);overflow-x:auto;white-space:pre}
-svg.exhibit{display:block;width:100%;max-width:440px;height:auto;margin:0 0 18px}
+code{font:700 1.02em var(--mono)}
+pre.data{margin:0 0 18px;font:400 16px/1.4 var(--sans);overflow-x:auto;white-space:pre}
+.stem+.tablewrap table,.tablewrap.fit table{min-width:0}
+.exwrap{overflow-x:auto;margin:0 0 18px}
+svg.exhibit{display:block;width:100%;min-width:430px;height:auto}
 svg.exhibit .lbl{font:700 14px var(--sans);fill:var(--ink)}
-svg.exhibit .lbl-sub{font:11px var(--sans);fill:var(--ink-2)}
+svg.exhibit .lbl-sub{font:12px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--pane);stroke-width:3px}
+svg.exhibit .on-icon{font:700 12px var(--sans);fill:#fff;paint-order:stroke;stroke:#0c5684;stroke-width:2.5px}
+svg.exhibit .on-cloud{font:700 12px var(--sans);fill:#0c3f61}
 .opts{margin:0;padding:0;border:0}
 .opt{display:flex;align-items:baseline;gap:7px;padding:2px 0;font-size:17px;cursor:pointer;width:fit-content;max-width:100%}
 .opt .k{width:1.5em;flex:none;text-align:right}

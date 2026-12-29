@@ -1,11 +1,11 @@
 // The window: title, menus, strip, pane and toolbar, and what each command does.
-define('ui/app', ['util/dom', 'util/rand', 'ui/graphics', 'ui/views', 'engine/session', 'engine/select', 'analytics/stats', 'store/store', 'content/questions'],
-  function (dom, rand, gfx, views, sessions, select, stats, store, questions) {
+define('ui/app', ['util/dom', 'util/rand', 'ui/graphics', 'ui/views', 'engine/session', 'engine/select', 'analytics/stats', 'store/store', 'content/questions', 'content/all-questions'],
+  function (dom, rand, gfx, views, sessions, select, stats, store, questions, everyQuestion) {
     var h = dom.h;
     function start(root) {
       var app = { questions: questions, byId: {}, data: store.load(), view: 'start', shown: null, running: null,
         form: { mode: 'study', kind: 'all', domain: '1', objective: '1.1', length: 10, timer: false } };
-      questions.forEach(function (q) { app.byId[q.id] = q; });
+      everyQuestion.forEach(function (q) { app.byId[q.id] = q; }); // retired ones too, for earlier results
       var lastTick = null, saveFailed = false;
 
       // The session on screen: the one in progress, or a finished one being reviewed.

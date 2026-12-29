@@ -13,7 +13,8 @@ Kept in `reference/` in the project folder, which is gitignored.
 
 - **CCNA 200-301 Official Cert Guide, Volume 1**, Wendell Odom, Cisco Press, **2nd edition, copyright 2024**
   (ISBN 978-0-13-822963-4).
-- It is Volume 1 only. Topics in Volume 2 (much of IP services, security and automation) have no textbook reference.
+- **Volume 2**, 2nd edition: the PDF in `reference/` is only a 101-page excerpt, not the whole book. Much of IP services,
+  security and automation therefore has no textbook reference.
 - Rule: use it for facts, and style where it covers an objective. Where it does not, or where it differs from the
   v1.1 PDF, the v1.1 PDF and Cisco documentation decide, and the difference is reported to the owner.
 

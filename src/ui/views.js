@@ -20,11 +20,22 @@ define('ui/views', ['util/dom', 'ui/graphics', 'content/blueprint', 'analytics/s
         h('td', { class: 'n' }, p + '% (' + g.right + ' of ' + g.total + ')')];
     }
 
-    // `command` in question text is shown in bold.
-    function rich(text) { return text.split('`').map(function (part, i) { return i % 2 ? h('b', {}, part) : document.createTextNode(part); }); }
-    // An explanation entry is a paragraph, or a list of bullet points.
+    // `command` in question text is IOS text and gets the CLI font. Nothing else does.
+    function rich(text) { return text.split('`').map(function (part, i) { return i % 2 ? h('code', {}, part) : document.createTextNode(part); }); }
+    function cli(text) { return h('pre', { class: 'ios', tabindex: '0', 'aria-label': 'Output or configuration' }, text); }
+    // The first row is the heading row.
+    function grid(rows) {
+      return h('div', { class: 'tablewrap fit' }, h('table', {}, [
+        h('thead', {}, h('tr', {}, rows[0].map(function (c) { return h('th', { scope: 'col' }, c); }))),
+        h('tbody', {}, rows.slice(1).map(function (r) { return h('tr', {}, r.map(function (c) { return h('td', {}, rich(c)); })); }))
+      ]));
+    }
+    // An explanation entry is a paragraph, a list of bullet points, { code: [lines] } or { table: [rows] }.
     function block(entry) {
-      return Array.isArray(entry) ? h('ul', {}, entry.map(function (x) { return h('li', {}, rich(x)); })) : h('p', {}, rich(entry));
+      if (Array.isArray(entry)) return h('ul', {}, entry.map(function (x) { return h('li', {}, rich(x)); }));
+      if (entry.code) return cli(entry.code.join('\n'));
+      if (entry.table) return grid(entry.table);
+      return h('p', {}, rich(entry));
     }
 
     function question(app) {
@@ -37,12 +48,14 @@ define('ui/views', ['util/dom', 'ui/graphics', 'content/blueprint', 'analytics/s
         // A locked input stays clearly ticked: disabling it would grey out the reader's own choice.
         if (shown) { input.setAttribute('aria-disabled', 'true'); input.addEventListener('click', function (e) { e.preventDefault(); }); }
         return { id: id, letter: letter, node: h('label', { class: 'opt' + (shown ? ' locked' : '') + (shown && q.answer.indexOf(id) >= 0 ? ' answer' : '') },
-          [h('span', { class: 'k' }, letter + '.'), input, h('span', { class: 't' }, o.text.replace(/`/g, ''))]) };
+          [h('span', { class: 'k' }, letter + '.'), input, h('span', { class: 't' }, rich(o.text))]) };
       });
       var kids = [
         h('p', { class: 'stem' }, rich(q.stem).concat('  ' + (multi ? '(Select ' + q.pick + ' choices.)' : '(Select the best answer.)'))),
-        q.exhibit ? gfx.exhibit(q.exhibit) : null,
-        q.code ? h('pre', { class: 'ios', tabindex: '0', 'aria-label': 'Output or configuration' }, q.code) : null,
+        q.exhibit ? h('div', { class: 'exwrap' }, gfx.exhibit(q.exhibit)) : null,
+        q.table ? grid(q.table) : null,
+        q.data ? h('pre', { class: 'data', tabindex: '0', 'aria-label': 'Data' }, q.data) : null,
+        q.code ? cli(q.code) : null,
         h('fieldset', { class: 'opts', 'aria-label': 'Answer options' }, options.map(function (o) { return o.node; }))
       ];
       if (shown) {
@@ -54,6 +67,9 @@ define('ui/views', ['util/dom', 'ui/graphics', 'content/blueprint', 'analytics/s
           h('h2', {}, 'Explanation:'),
           q.explanation.map(block),
           wrong.map(function (o) { return block(q.why[o.id]); }),
+          q.mistake ? [h('h3', {}, 'Common mistake'), block(q.mistake)] : null,
+          q.takeaway ? [h('h3', {}, 'Key takeaway'), block(q.takeaway)] : null,
+          q.ref ? [h('h3', {}, 'Reference'), block(q.ref)] : null,
           h('p', { class: 'objective' }, 'Objective ' + q.objective + ', ' + bp.objectives.filter(function (o) { return o.id === q.objective; })[0].title + '. Question ' + q.id)
         ]));
       }
@@ -70,7 +86,7 @@ define('ui/views', ['util/dom', 'ui/graphics', 'content/blueprint', 'analytics/s
       var source = { kind: form.kind, id: form.kind === 'domain' ? form.domain : form.objective };
       var available = select.pool(app.questions, source, history, data.flagged).length;
       var kind = h('select', { id: 'kind', 'aria-label': 'Questions from', onchange: function (e) { form.kind = e.target.value; app.render(); } },
-        [['all', 'Full exam mix'], ['domain', 'One domain'], ['objective', 'One objective'], ['weak', 'Questions I last missed'], ['flagged', 'Marked questions'], ['unseen', 'Unseen only']]
+        [['all', 'Full exam mix'], ['domain', 'One domain'], ['objective', 'One objective'], ['weak', 'Questions I last missed'], ['flagged', 'Marked questions'], ['unseen', 'Unseen only'], ['benchmark', 'Benchmark (reserved questions)']]
           .map(function (o) { return h('option', { value: o[0], selected: form.kind === o[0] }, o[1]); }));
       var sub = null;
       if (form.kind === 'domain' || form.kind === 'objective') {
@@ -93,6 +109,7 @@ define('ui/views', ['util/dom', 'ui/graphics', 'content/blueprint', 'analytics/s
           return h('button', { class: 'btn', 'aria-pressed': String(form.length === p), onclick: function () { form.length = p; app.render(); } }, p);
         })))]),
         h('fieldset', {}, [h('legend', {}, 'Timer'), h('label', {}, [timer, 'Countdown, 72 seconds per question'])]),
+        form.kind === 'benchmark' ? h('p', {}, 'Benchmark questions appear nowhere else. Each one is a fresh measure only the first time, so use exam mode and take them when you want a score.') : null,
         h('p', {}, available ? available + ' available; this session will have ' + n + '.' : 'No questions match that choice yet.'),
         h('button', { class: 'btn', id: 'start', disabled: !available, onclick: app.begin }, 'Start')
       ];

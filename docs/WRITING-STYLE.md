@@ -32,20 +32,27 @@ Boson's screenshots are for voice only. Do not write a question on the same scen
   question in the stem.
 - Device names are Router1, RouterA, SwitchA, HostA.
 - The app adds "(Select the best answer.)" or "(Select 2 choices.)". Do not write it in the stem.
-- Put command names in backticks. The app shows them in bold.
+- Put IOS commands in backticks. The app shows them in the CLI font. Do not use backticks for anything else.
 
 ## Explanations
 
-Plain paragraphs, no sub-headings, in this order:
+The explanation is what the owner studies from, so it teaches the topic and does not only confirm the answer. Plain paragraphs
+in this order, with no sub-headings (the app adds the headings for the common mistake, key takeaway and reference):
 
-1. Why the correct answer is correct, with the working if there is any. A short bulleted list is fine when a multiple-answer item
-   has several true statements.
-2. The background the reader needs to understand the topic.
-3. One short paragraph for each wrong option (`why` in the data). Each one stands on its own and names what it is talking about:
-   "In a VLAN hopping attack, ...", "Router1 is not the DR because ...". Never "option B" or "this answer": options are shuffled.
+1. Why the correct answer is correct.
+2. The working, step by step, when there is any: subnet arithmetic, a routing decision, an election, a line-by-line reading of
+   output or an ACL. A table or a short list often does this best.
+3. How the feature behaves beyond this one question: defaults, the related values or states, and what changes the result.
+4. Where it helps, the command that verifies or fixes it, as a code block or in backticks.
+5. One short paragraph for each wrong option (`why` in the data). Say why it is wrong here and, where it is a real thing, what it
+   does or when it would be right. Each one stands on its own and names what it is talking about: "In a VLAN hopping attack, ...",
+   "Router1 is not the DR because ...". Never "option B" or "this answer": options are shuffled.
 
-Length follows the question. A recall item needs a few sentences per paragraph. A troubleshooting item can run longer. Padding is
-worse than being short.
+A recall item usually runs 80 to 150 words in total and a troubleshooting or calculation item 150 to 300. Every sentence adds a
+fact the reader can use. Longer is not a reason to repeat or to pad.
+
+An explanation entry is a paragraph (string), a bulleted list (array), `{ code: [...] }` for IOS lines, or `{ table: [...] }`
+with the heading row first.
 
 ## Avoid
 
