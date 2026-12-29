@@ -40,7 +40,7 @@ the screenshots, which replaces the dark terminal block asked for below. No vend
 
 ## Sample status (2026-12-27)
 
-Five samples were built outside this repo in `ccna-ui-samples/` (sources in `src/`, built single files in
+Five samples were built outside this repo (sources in `src/`, built single files in
 `dist/`). They share invented content (one original OSPF question, fake results and analytics) and differ in visual system and
 layout shell:
 
