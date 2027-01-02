@@ -14,3 +14,6 @@
 8. **Later, maybe:** website Learn page, more question types, v2.0.
 
 Each phase ends with tests passing, a built file opened in a browser, and the owner's sign-off.
+9. **Explanation rewrite (next).** Rewrite the 600 explanations to EXPLANATIONS.md, by objective, heaviest domain first, shortest first. Needs the new data shape, validator floors and a UI that shows five parts. Owner approves the three samples in EXPLANATION-SAMPLES.md before any batch starts.
+
+Note: this roadmap predates the build. Phases 2 to 4 are done (sample UIs, foundation, first 600 questions).

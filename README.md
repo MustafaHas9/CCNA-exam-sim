@@ -18,6 +18,8 @@ every answer, and analytics that show which exam domains and objectives are weak
 | [docs/OBJECTIVES.md](docs/OBJECTIVES.md) | The official v1.1 objectives (source of truth), with the link to Cisco's PDF |
 | [docs/EXAM-BLUEPRINT.md](docs/EXAM-BLUEPRINT.md) | The 200-301 v1.1 domains, weights, and how the bank maps to them |
 | [docs/QUESTION-AUTHORING.md](docs/QUESTION-AUTHORING.md) | Rules for writing questions and explanations |
+| [docs/EXPLANATIONS.md](docs/EXPLANATIONS.md) | How every explanation is written: structure, length, voice (the only authority) |
+| [docs/EXPLANATION-SAMPLES.md](docs/EXPLANATION-SAMPLES.md) | Three questions rewritten to those rules, for review |
 | [docs/DATA-MODEL.md](docs/DATA-MODEL.md) | Question, attempt and progress formats |
 | [docs/EXAM-MODES.md](docs/EXAM-MODES.md) | Exam mode, study mode, custom sessions, scoring |
 | [docs/ANALYTICS.md](docs/ANALYTICS.md) | The performance tab: what is measured and shown |

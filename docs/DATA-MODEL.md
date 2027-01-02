@@ -18,8 +18,8 @@ fetching, since the app must run from `file://`). The build inlines them.
   options: [ {id:"a", text:"..."} ],   // for dragdrop: items and targets
   answer: ["b"],             // ids; ordered ids for dragdrop-order; pairs for match
   pick: 1,                   // how many to choose (multi)
-  explanation: "why the answer is right, with working; then the concept, textbook style",
-  why: { a: "why wrong", c: "why wrong" },   // one entry per wrong option
+  explanation: { about: [...], apply: [...], verify: [...]|null },   // see EXPLANATIONS.md
+  why: { a: "why wrong", c: "why wrong" },   // part 3, one entry per wrong option
   related: false,            // true if the topic is outside the 53 objectives but related
   batch: "2027-01-b03",      // authoring batch, for review tracking
   reviewed: false

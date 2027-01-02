@@ -27,5 +27,6 @@
 | 23 | UI direction: the exam-window replica (sample 5) is the base; the owner wants to improve it. The other four samples were rejected | Owner's pick, 2026-12-27 |
 | 24 | The sample is saved as `design/boson-style-sample.html` (one self-contained file, invented content). It is a starting point, not app code | So work can continue from any machine |
 | 25 | Exam mode forward only was inferred from the owner's "no dont" on going back; not yet explicitly confirmed | Confirm before building exam mode |
-| 26 | Voice and explanation layout follow Boson ExSim: plain paragraphs, no sub-headings or option letters, few em dashes | Owner found earlier question wording unnatural |
-| 27 | No citations or reference links. Facts are checked while writing against the textbook, Cisco documentation and RFCs | Owner cares that the information is accurate, not that it is cited |
+| 26 (superseded by 28) | Voice and explanation layout follow Boson ExSim: plain paragraphs, no sub-headings or option letters, few em dashes | Owner found earlier question wording unnatural |
+| 27 (no citations; still in force) | No citations or reference links. Facts are checked while writing against the textbook, Cisco documentation and RFCs | Owner cares that the information is accurate, not that it is cited |
+| 28 | Explanation rules rebuilt from scratch in EXPLANATIONS.md: topic background first, then the question, each wrong choice, commands, a reminder; length floors of 200 to 300 words; voice follows the textbook. Supersedes 26 and the length and layout rules in WRITING-STYLE.md | Owner found explanations too short and lacking context on the technology (2027-01-02) |

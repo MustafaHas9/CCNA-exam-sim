@@ -37,9 +37,7 @@ This section is the generation and validation guide. Any session or model that a
 
 **Each question.**
 - `audited: true`, `mistake`, `takeaway`, `ref` only when the fact was found in the textbook, `rel` for other objectives it uses.
-- The explanation gives the answer, the steps in order (with the arithmetic or decision shown), the principle, and the commands to
-  configure and verify where they apply.
-- Each wrong option says why it is wrong here and, when useful, when it would be right.
+- The explanation follows [EXPLANATIONS.md](EXPLANATIONS.md): what the topic is, the walk through this question, each wrong choice, commands, and a reminder.
 - The stem states every assumption: mode, distance, version, what is already configured.
 - Every wrong option is a mistake a candidate on this topic would make. None comes from an unrelated topic.
 - Not a near-duplicate. New addresses or names do not make a new question. No generator functions.
@@ -61,9 +59,7 @@ Lessons from the first audit are in [AUDIT.md](AUDIT.md).
 
 ## Explanation
 
-Explanations are the main value of the app. Their voice and layout are set in [WRITING-STYLE.md](WRITING-STYLE.md): plain
-paragraphs covering why the answer is correct, the background, and why each wrong option is wrong. The app adds the objective
-underneath.
+Explanations are the main value of the app and are written to [EXPLANATIONS.md](EXPLANATIONS.md), which is the only authority on their structure, length and voice. The app adds the objective underneath.
 
 ## Checking facts
 

@@ -1,6 +1,6 @@
 # Writing style
 
-Questions and explanations must read as if a network instructor wrote them: clean, concise and natural. If a sentence sounds like
+Questions and explanations must read as if a network instructor wrote them: clean, natural and plain. Stems are concise. Explanations are not: their depth and structure are set in [EXPLANATIONS.md](EXPLANATIONS.md), which wins over this file wherever they differ. If a sentence sounds like
 a chatbot, rewrite it.
 
 ## References
@@ -8,22 +8,21 @@ a chatbot, rewrite it.
 Two sources set the voice. Both are in the owner's `reference/` folder, which is gitignored. Match how they sound and never copy
 their sentences, examples, figures or questions.
 
-1. **Boson ExSim explanations** (screenshots). The main model for tone, wording and layout.
-2. **The textbook** (Odom, Official Cert Guide). Used for facts, terms and capitalisation. Its teaching voice is clear but wordier
-   than we want: keep the plain words, drop the run-up.
+1. **The textbook** (Odom, Official Cert Guide). The model for voice and depth of explanations, and for facts, terms and capitalisation.
+2. **Boson ExSim** (screenshots). The model for how a question and its explanation look on the screen, and for the wording of stems. Not a model for how short an explanation is.
 
 Boson's screenshots are for voice only. Do not write a question on the same scenario with the same set of options as one of them.
 
 ## How it sounds
 
 - State facts directly, in the present tense: "HSRP elects one active router and one standby router."
-- Lead with the answer. The first sentence says what is true about the question, with no introduction.
+- In a stem, get to the point. In an explanation, start with the topic (part 1 of EXPLANATIONS.md), not the answer.
 - Ordinary words. "Use", not "leverage". "Sends", not "is responsible for sending".
 - Third person in explanations. Name the thing that acts: the router, the switch, the attacker. Stems may say "you" for actions
   ("You issue the following command on Router1").
 - Full terminology on first use with the short form after it: "designated router (DR)".
 - Short and medium sentences. Join two facts when that reads better than two clipped ones.
-- Say each thing once. No closing summary that repeats the paragraph.
+- Do not repeat a point inside the same part. The closing Remember line is the only summary.
 
 ## Stems
 
@@ -36,23 +35,7 @@ Boson's screenshots are for voice only. Do not write a question on the same scen
 
 ## Explanations
 
-The explanation is what the owner studies from, so it teaches the topic and does not only confirm the answer. Plain paragraphs
-in this order, with no sub-headings (the app adds the headings for the common mistake, key takeaway and reference):
-
-1. Why the correct answer is correct.
-2. The working, step by step, when there is any: subnet arithmetic, a routing decision, an election, a line-by-line reading of
-   output or an ACL. A table or a short list often does this best.
-3. How the feature behaves beyond this one question: defaults, the related values or states, and what changes the result.
-4. Where it helps, the command that verifies or fixes it, as a code block or in backticks.
-5. One short paragraph for each wrong option (`why` in the data). Say why it is wrong here and, where it is a real thing, what it
-   does or when it would be right. Each one stands on its own and names what it is talking about: "In a VLAN hopping attack, ...",
-   "Router1 is not the DR because ...". Never "option B" or "this answer": options are shuffled.
-
-A recall item usually runs 80 to 150 words in total and a troubleshooting or calculation item 150 to 300. Every sentence adds a
-fact the reader can use. Longer is not a reason to repeat or to pad.
-
-An explanation entry is a paragraph (string), a bulleted list (array), `{ code: [...] }` for IOS lines, or `{ table: [...] }`
-with the heading row first.
+See [EXPLANATIONS.md](EXPLANATIONS.md): five parts (what this is, your question, why the other choices are wrong, configure and verify, remember), with length floors. This file keeps only the voice rules and the ban list.
 
 ## Avoid
 
