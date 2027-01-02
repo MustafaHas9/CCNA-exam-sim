@@ -113,6 +113,46 @@ It reads like a person explaining something across a desk, not like a list of fa
   and check each explanation against that sheet.
 - Numbers, defaults, port numbers, timers and command names are verified, never remembered.
 
+## Bold and italic
+
+Bold and italic are allowed wherever they make the text clearer. They are a teaching tool, and they are used sparingly enough that
+each one still means something. Bold is for marking *where to look*, and italic is for marking *which word carries the meaning*.
+
+Use bold for:
+- A term at the moment it is defined, once, at its first definition in the explanation: "**bridge protocol data units (BPDUs)**".
+- The part of a value that a worked step is acting on. In a calculation, bold marks the digits, bits or octets that the current
+  step inserts, changes or reads, so the reader can follow the value from one step to the next.
+- The one value or word a line of output turns on, when the text then tells the reader to look at it.
+
+Use italic for:
+- A word that changes the meaning of a sentence: "loop guard responds to BPDUs that *stop* arriving, root guard to BPDUs that
+  *arrive*", or "a hub does *not* forward based on MAC address".
+- A word mentioned as a word and not used: "the word *guard* appears in all four names".
+- A new term that is named in passing and not defined, or a title.
+
+Rules:
+- A few per paragraph at most. If most of a paragraph is bold, none of it is. Never a whole sentence.
+- Never as a lead-in to a paragraph or a substitute for a label ("**Note:**", "**Key point:**"). The four labels are the only
+  labels.
+- Never only for decoration. Read the paragraph aloud: if the emphasis would not change how you say it, remove it.
+- IOS text is never styled. Commands and output are shown exactly as a router shows them.
+- In a worked calculation, the emphasis follows the step: each step bolds what that step changed, and the next step starts
+  from the result with a new part bolded.
+
+### Example of a worked step
+
+Question 1.9-2002 asks for the modified EUI-64 interface ID of the MAC address 5C45.27A1.0B3F. Each row below bolds what its step
+acts on:
+
+| Step | Value |
+|---|---|
+| Write the MAC address as six bytes | 5C:45:27:A1:0B:3F |
+| Split it in the middle, after the third byte | 5C:45:27 &#124; A1:0B:3F |
+| Insert FF:FE in the gap | 5C:45:27:**FF:FE**:A1:0B:3F |
+| Write the first byte in binary, and invert the seventh bit (the U/L bit) | **5C** = 0101 11**0**0, which becomes 0101 11**1**0 = **5E** |
+| Put the new first byte back | **5E**:45:27:FF:FE:A1:0B:3F |
+| Group in fours | 5E45:27FF:FEA1:0B3F |
+
 ## Data shape
 
 ```
@@ -122,9 +162,11 @@ commands:    [ ...blocks ] | null,     // label "Commands"
 takeaway:    "...",                    // label "Key takeaway"
 ```
 
-A block is a paragraph (string), a list (array of strings), `{ code: [...] }` for IOS lines, or `{ table: [...] }`. The old `mistake`
+A block is a paragraph (string), a list (array of strings), `{ code: [...] }` for IOS lines, `{ work: [...] }` for a worked calculation
+in monospace, or `{ table: [...] }`. Inside paragraphs, list items, tables and `work` lines, `**bold**` and `*italic*` mark emphasis.
+The app turns the markers into elements by building DOM nodes, never with `innerHTML`. They are not recognised inside `code`.
 field is folded into the takeaway. The validator checks that `explanation` and `why` exist, that every wrong option has an entry,
-that the word counts meet the floors, and that no text names an option letter.
+that the word counts meet the floors, and that no text names an option letter, and that bold and italic markers are balanced and are not used as a lead-in.
 
 ## Review
 
