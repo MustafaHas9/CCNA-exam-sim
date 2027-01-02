@@ -1,7 +1,8 @@
 # Explanation samples
 
-Three existing questions rewritten to the rules in [EXPLANATIONS.md](EXPLANATIONS.md). They are samples for the owner to judge, not
-yet in the bank. Each one is shown as the app would show it. Each is checked against the rules, including the word counts.
+Three existing questions rewritten to the rules in [EXPLANATIONS.md](EXPLANATIONS.md), version of 2027-01-02: plain labels, long
+connected paragraphs, answer and definition together at the start. They are samples for the owner to judge, not yet in the bank.
+Each is shown as the app would show it, and none has been fact-checked against the textbook or Cisco documentation yet.
 
 ---
 
@@ -11,64 +12,89 @@ yet in the bank. Each one is shown as the app would show it. Each is checked aga
 
 a) loop guard  b) root guard  c) BPDU filter  d) PortFast
 
-### What this is
+**Correct**
 
-Spanning Tree Protocol (STP) exists because a switched network with redundant links would otherwise loop. An Ethernet frame has no
-hop count, so a frame that enters a loop circles until the network is saturated. STP prevents this by electing one root bridge and
-then blocking every link that is not needed to reach it. The blocked ports are the alternate paths, held in reserve.
+### Explanation
 
-Switches find out about each other's state through bridge protocol data units (BPDUs). The designated port on each segment sends a
-BPDU every two seconds, and a blocked port does not send anything. It listens. As long as BPDUs keep arriving, the blocked port
-knows the path through the neighbour is still alive and keeps blocking. If no BPDU arrives for the max age timer, 20 seconds by
-default, the switch concludes that the neighbour has failed and starts moving the port towards forwarding.
+Loop guard is the Spanning Tree Protocol (STP) feature that stops a blocked port from moving to forwarding just because BPDUs have
+stopped arriving. It exists for one specific fault, a unidirectional link, where traffic still passes in one direction but not the
+other, and it keeps the switch from building a loop that STP would otherwise allow.
 
-That conclusion is only correct when the neighbour really has failed. A unidirectional link breaks it. On a fibre pair, one strand
-can fail or a transceiver can fault so that traffic passes in one direction only. The neighbour still sends BPDUs, but they never
-arrive. The blocked port hears nothing, decides the path is dead and starts forwarding, while the neighbour is alive and forwarding
-too. Now there is a loop that STP itself created.
+To see why that matters, start with why STP exists. An Ethernet frame carries no hop count or time to live, so a frame that enters a
+loop in a switched network keeps circling, and every broadcast multiplies each time around until the links and the switch CPUs are
+saturated. STP prevents this by electing one root bridge and then blocking every redundant link that is not on the best path to it.
+The ports it leaves blocked are held in reserve, ready to take over if an active link fails.
 
-Cisco provides several features that guard STP, and each one watches for a different fault:
+Switches decide which state a port belongs in by exchanging bridge protocol data units (BPDUs). On each segment the designated
+port sends a BPDU every two seconds by default. A blocked port sends nothing and simply listens. As long as BPDUs keep arriving, the
+blocked port knows that the switch at the other end is alive and still has the better path, so it stays blocked. If the BPDUs stop
+for the max age timer, 20 seconds by default, the switch decides that the neighbour has failed and starts moving the port towards
+forwarding, through the listening and learning states, which each last the forward delay of 15 seconds. Rapid PVST+ reaches the
+same decision much sooner, after three missed hello intervals, which is about six seconds.
+
+That decision is right only when the neighbour really has failed. On a fibre link, a broken strand or a faulty transceiver can leave
+traffic flowing in one direction only. The neighbour keeps sending BPDUs, but they never arrive. The blocked port hears nothing,
+concludes that the path is dead and moves to forwarding, while the designated port at the other end is still forwarding as well.
+Frames now have a path around the loop, and STP, working exactly as designed, has built it.
+
+Loop guard changes that decision. On a port that is not a designated port, meaning a root port or an alternate port, loop guard
+refuses to let the port move towards forwarding when BPDUs stop. It places the port in the loop-inconsistent state, which blocks
+traffic and is logged, and the port goes back to normal by itself as soon as BPDUs arrive again. Because PVST+ runs a separate STP
+instance for each VLAN, loop guard on a trunk puts only the affected VLANs into the loop-inconsistent state. It can be enabled on a
+single interface, or on every point-to-point link with one global command.
+
+Several STP protection features have "guard" in the name and all deal with BPDUs, but each watches for a different event. Loop guard
+responds to BPDUs that stop arriving. Root guard and BPDU guard respond to BPDUs that arrive when they should not.
 
 | Feature | Where it is used | What it reacts to | What it does |
 |---|---|---|---|
-| Loop guard | Root and alternate ports | BPDUs stop arriving | Holds the port in loop-inconsistent (blocking) until BPDUs return |
+| Loop guard | Root and alternate ports | BPDUs stop arriving | Holds the port in loop-inconsistent until BPDUs return |
 | Root guard | Ports facing switches that must not become the root | A superior BPDU arrives | Holds the port in root-inconsistent until the superior BPDUs stop |
-| BPDU guard | Edge ports with PortFast | Any BPDU arrives | Puts the port in err-disabled state |
+| BPDU guard | Edge ports with PortFast | Any BPDU arrives | Puts the port in the err-disabled state |
 | BPDU filter | Edge ports | Nothing | Stops the port sending or processing BPDUs |
 | UDLD | Fibre or copper links | Traffic flows one way only | Detects the fault and, in aggressive mode, err-disables the port |
 
-### Your question
+The stem gives two facts: the port is not a designated port, and it has stopped receiving BPDUs because of a unidirectional link.
+Missing BPDUs on a port that is not designated is the exact condition loop guard watches for, so loop guard is the feature that
+protects against this loop.
 
-The stem gives two facts: the port is nondesignated, and it has stopped receiving BPDUs because of a unidirectional link. That is
-the exact fault loop guard exists for. With loop guard enabled, a port that stops receiving BPDUs does not move to forwarding. It
-goes into the loop-inconsistent state, which blocks traffic, and it returns to normal by itself when BPDUs arrive again.
+### Incorrect answers
 
-### Why the other choices are wrong
+Root guard reacts to the opposite event. It is enabled on ports that face switches which must never become the root bridge, and it
+acts when a superior BPDU arrives, one that advertises a better bridge ID than the current root. The port is held in the
+root-inconsistent state until the superior BPDUs stop. It does nothing when BPDUs go missing, so it gives no protection against a
+unidirectional link.
 
-Root guard reacts to the opposite problem. It acts when a BPDU arrives that advertises a better root than the current one, and it
-stops a switch that should not become the root from taking over. It does nothing when BPDUs are missing.
+BPDU filter stops a port from sending or processing BPDUs. It is meant for edge ports known to connect only to hosts. On a link
+between two switches it would leave each side unable to hear the other, each would treat the segment as having no neighbour and
+move to forwarding, and a loop would become more likely, not less.
 
-BPDU filter stops a port sending or processing BPDUs. Used on a link between switches, it leaves each side unable to hear the other,
-so both can forward and a loop becomes more likely, not less.
+PortFast moves an access port straight to forwarding without waiting through the listening and learning states, and it is meant for
+ports that connect to hosts, which cannot create loops. It protects nothing. On a link between switches it would take away the time
+a port needs to discover a loop, which is the opposite of what this question asks for.
 
-PortFast moves an access port straight to forwarding for hosts that cannot create loops. It has nothing to do with protecting an
-inter-switch link, and it is the kind of port loop guard is not meant for.
-
-### Configure and verify
+### Commands
 
 ```
 Switch(config)#interface GigabitEthernet0/1
 Switch(config-if)#spanning-tree guard loop
+Switch(config-if)#end
 Switch#show spanning-tree inconsistentports
+
+Name                 Interface              Inconsistency
+-------------------- ---------------------- ------------------
+VLAN0001             GigabitEthernet0/1     Loop Inconsistent
+
+Number of inconsistent ports (segments) in the system : 1
 ```
 
-Loop guard can also be turned on for every point-to-point port with `spanning-tree loopguard default`. UDLD is the related feature
-that finds the one-way link itself, and it is often enabled alongside loop guard.
+The global form is `spanning-tree loopguard default`. Unidirectional Link Detection (UDLD) is the related feature that finds the
+one-way link itself, and the two are often enabled together.
 
-### Remember
+### Key takeaway
 
-Missing BPDUs call for loop guard. Unwanted BPDUs call for root guard or BPDU guard. Choosing root guard because the name
-contains "guard" is the usual mistake.
+Missing BPDUs on a blocked port call for loop guard. BPDUs that arrive when they should not call for root guard or BPDU guard. The
+shared word "guard" is what leads people to pick the wrong one.
 
 ---
 
@@ -81,59 +107,74 @@ b) `ip helper-address 10.2.2.10` on GigabitEthernet0/1
 c) `ip address dhcp` on GigabitEthernet0/0
 d) `ip helper-address 10.1.1.1` on GigabitEthernet0/0
 
-### What this is
+**Correct**
+
+### Explanation
+
+Configuring `ip helper-address 10.2.2.10` on GigabitEthernet0/0 turns Router1 into a DHCP relay agent for the 10.1.1.0/24 network. It
+receives the hosts' DHCP broadcasts on that interface and passes them on to the server at 10.2.2.10 as unicast packets. The rest of
+this explanation covers why a relay is needed and how it works.
 
 Dynamic Host Configuration Protocol (DHCP) gives hosts their network settings automatically: an IP address and mask, a default
-gateway, DNS servers and a lease time. Without it, every host would need those values typed in by hand. A DHCP server holds a pool
-of addresses for each subnet it serves and lends one to each host for a period of time.
+gateway, DNS servers and a lease time. Without it, every host would need those values typed in by hand, and any change would mean
+visiting every machine. A DHCP server holds a pool of addresses for each subnet it serves and lends one to a host for a period of
+time. The host asks to renew the lease when about half of it has passed.
 
-A host with no address has to find a server without knowing where one is. It does this in four steps, often remembered as DORA:
-Discover, Offer, Request and Acknowledgement. The Discover is sent as a broadcast from source address 0.0.0.0 to
-255.255.255.255, using UDP port 67 for the server and port 68 for the client. The Offer, Request and Acknowledgement complete the
-lease.
+A host that has just connected has no address and does not know where a server is, so it has to find one without help. It does this
+in four steps, often remembered as DORA. The host broadcasts a Discover, from source address 0.0.0.0 to 255.255.255.255, using UDP
+port 68 for the client and port 67 for the server. A server answers with an Offer of an address. The host broadcasts a Request for
+the address it chose, which also tells any other servers that their offers were not taken. The server finishes with an
+Acknowledgement, and the lease begins.
 
-A broadcast stays inside its own subnet, because a router does not forward broadcasts. When the server is on a different subnet,
-as here, the Discover never reaches it. There are two ways to deal with that. One is to put a DHCP server in every subnet, which
-is costly. The other is a DHCP relay agent, which is a router configured to receive the broadcast and pass it on to the server as a
-unicast. On Cisco routers the relay agent is enabled with the `ip helper-address` command.
+That works on a single subnet, because every device there hears a broadcast. A router, however, does not forward broadcasts. If the
+server is on a different subnet, as it is here, the Discover stops at the router's interface and the server never sees it. There are
+three ways around this. One is to put a DHCP server in every subnet, which is costly and hard to manage. Another is to make the
+router itself the DHCP server for its subnets, which suits small networks and uses `ip dhcp pool`. The third is a relay agent, which
+lets one central server serve many subnets. The relay is what this question needs, because the server is already in place.
 
-A relay also solves a second problem. The server has to know which subnet the client is on to choose a pool. The relay writes the
-address of the interface that received the request into a field called the gateway IP address (giaddr). The server reads giaddr,
-picks the pool that matches it, and sends its reply to that address. The relay then delivers the reply to the client.
+A relay does two jobs. It converts the client's broadcast into a unicast addressed to the server, so the request can cross the
+router. It also records which subnet the request came from. The relay writes the address of the interface that received the
+request into a field called the gateway IP address (giaddr). The server reads giaddr to choose the matching pool, so the host gets
+an address in the right subnet, and it sends its reply back to that address. The relay then delivers the reply to the host.
 
-### Your question
+The command therefore has two parts to get right, and the stem gives both. The hosts are on 10.1.1.0/24, which connects to
+GigabitEthernet0/0, so their broadcasts arrive on that interface and the command belongs there. The server is at 10.2.2.10, so that
+is the address the command points to. Router1 will put the address of GigabitEthernet0/0 in giaddr, and the server will offer an
+address from its 10.1.1.0/24 pool.
 
-The hosts are on 10.1.1.0/24, which is on GigabitEthernet0/0, so that is where their broadcasts arrive. The server at 10.2.2.10
-is the unicast destination. The command belongs on the interface where the client broadcasts come in, and it points at the server.
-That gives `ip helper-address 10.2.2.10` on GigabitEthernet0/0. The relay will put the Gi0/0 address in giaddr, so the server
-knows to offer an address from the 10.1.1.0/24 pool.
+### Incorrect answers
 
-### Why the other choices are wrong
-
-The same command on GigabitEthernet0/1 is on the wrong side. That interface faces the server, and the hosts' broadcasts never
-arrive there, so nothing would be relayed.
+The same command on GigabitEthernet0/1 is on the wrong side. That interface faces the server, and the hosts' broadcasts never arrive
+there, so the router has nothing to relay. A helper address works only on the interface that receives the client broadcasts.
 
 `ip address dhcp` turns a router interface into a DHCP client, so that the router asks for its own address. It does not relay
-requests for hosts, and it would be correct only on an interface such as a home router's uplink.
+requests for other hosts. It is the right command for an interface such as the uplink of a small office router that receives its
+address from a provider.
 
-`ip helper-address 10.1.1.1` points the relay at an address on the clients' own subnet. The helper address has to be the DHCP
-server, or a broadcast address that reaches it. An address on the client side would send the requests back to where they started.
+`ip helper-address 10.1.1.1` points the relay at an address on the clients' own subnet. The helper address must be the address of the
+DHCP server, or a directed broadcast that reaches it. With an address on the client side, the requests would be sent back to
+where they started.
 
-### Configure and verify
+### Commands
 
 ```
 Router1(config)#interface GigabitEthernet0/0
 Router1(config-if)#ip helper-address 10.2.2.10
+Router1(config-if)#end
 Router1#show ip interface GigabitEthernet0/0
+GigabitEthernet0/0 is up, line protocol is up
+  Internet address is 10.1.1.1/24
+  Broadcast address is 255.255.255.255
+  Helper address is 10.2.2.10
 ```
 
-The `show ip interface` output includes the line `Helper address is 10.2.2.10`. The server also needs a route back to
-10.1.1.0/24, or its replies have nowhere to go.
+The `Helper address` line confirms the configuration. The server also needs a route back to 10.1.1.0/24, because the relay sends
+the request with a source address in that network and the server's reply must be able to return.
 
-### Remember
+### Key takeaway
 
-The helper address goes where the client broadcast arrives and points at the server. Placing it on the interface toward the server
-is the usual mistake.
+The helper address goes on the interface where the client broadcast arrives, and it points at the server. Putting it on the
+interface that faces the server is the usual mistake.
 
 ---
 
@@ -146,22 +187,34 @@ b) procedural: you list each command in order only
 c) manual: you log in to each device
 d) agent-based: an agent must run on every device
 
-### What this is
+**Correct**
 
-Configuration management tools replace logging in to each device and typing commands. The configuration is written in a text
-file, and the tool applies it to many devices or cloud resources. This is often called infrastructure as code. The file can be
-stored in version control, reviewed, and run again, so a build is repeatable and a change can be undone by applying an older
-version.
+### Explanation
 
-Tools differ in how the file is written. A procedural (imperative) file lists the steps to run, in order: create this, then set
-that. A declarative file describes the result that should exist and leaves the steps to the tool. The difference shows when a tool
-runs a second time. A procedural script may try to create something that already exists. A declarative tool compares what it is
-told should exist with what does exist and changes only the difference.
+Terraform is declarative. The person writing the configuration describes the end state that should exist, for example a set of
+networks, virtual machines and firewall rules, and Terraform works out which steps are needed to reach it. The author does not
+write the steps.
 
-Tools also differ in how they reach the devices. Ansible is agentless: it connects over SSH or an API and pushes changes, and its
-playbooks are written in YAML. Puppet and Chef use an agent installed on each managed system, which pulls its configuration from a
-central server. Terraform is agentless and talks to providers, which are plugins that call the API of a cloud or platform. It
-writes its files in HashiCorp Configuration Language (HCL) and keeps a state file that records what it has created.
+Terraform is one of several configuration management tools, and they all exist for the same reason. Configuring devices and cloud
+resources by logging in and typing commands is slow and easy to get wrong, and it leaves no record of what was done. A
+configuration management tool moves the configuration into text files that a program applies to many systems at once. The files can
+be kept in version control, reviewed like code, and applied again to produce the same result. This practice is often called
+infrastructure as code. It also makes a change reversible, because an earlier version of the files can be applied.
+
+Tools differ in how the files are written. A procedural, or imperative, file lists the steps to run, in order: create this, then
+set that. A declarative file describes the result and leaves the steps to the tool. The difference shows when a tool runs a second
+time. A procedural script may try to create something that already exists and fail, or create a duplicate. A declarative tool
+compares what it has been told should exist with what exists, and changes only the difference, so running it again when nothing has
+changed does nothing.
+
+Terraform does this with a state file that records the resources it manages. A Terraform configuration, written in HashiCorp
+Configuration Language (HCL), lists the resources that should exist. When the tool runs a plan, it compares that list with the state
+file and with the real resources, and it reports what would be added, changed or removed. Applying the plan then carries out only
+those changes. Terraform reaches the platform through providers, which are plugins that call the API of a cloud or a service, so
+nothing needs to be installed on the managed systems.
+
+Tools also differ in how they reach the devices. Ansible is agentless and pushes changes over SSH or an API, with playbooks written
+in YAML. Puppet and Chef place an agent on each managed system, and the agent pulls its configuration from a central server.
 
 | Tool | Written in | Agent on the device | How it reaches the device |
 |---|---|---|---|
@@ -170,24 +223,22 @@ writes its files in HashiCorp Configuration Language (HCL) and keeps a state fil
 | Chef | Ruby-based recipes | Yes | Agent pulls from a server |
 | Terraform | HCL | No | Provider plugins call an API |
 
-### Your question
+The question asks for Terraform's approach, so the useful facts are how its files are written and what the tool does with them.
+The files list what should exist, and the tool compares them with the state and changes the difference. That is a declarative
+approach.
 
-The question asks for Terraform's approach, so the part of the table that matters is how the files are written and what the tool
-does with them. A Terraform configuration lists the resources that should exist. `terraform plan` compares that list with the
-state file and the real resources and shows what would be added, changed or removed. `terraform apply` then carries out only those
-changes. The author describes the end state and never writes the steps. That is a declarative approach.
+### Incorrect answers
 
-### Why the other choices are wrong
+A procedural approach lists each step in order, in the way a shell script does. Terraform works out the order itself from how the
+resources depend on one another, so the author describes the result and not the sequence.
 
-A procedural approach lists each step in order, as a shell script does. Terraform works out the order for itself from how the
-resources depend on one another.
+A manual approach means logging in to each device and typing commands. Terraform exists to replace that, and running it needs no
+administrator to visit any device.
 
-Manual work means logging in to each device. Terraform exists to avoid it, and it never needs an administrator to do so.
+An agent-based approach needs software installed on each managed system, as Puppet and Chef do. Terraform needs no agent, because
+the provider plugins call the API of the platform.
 
-An agent-based approach requires software running on each managed device, as Puppet and Chef do. Terraform needs no agent,
-because the provider plugins use the API of the platform.
-
-### Configure and verify
+### Commands
 
 ```
 terraform init
@@ -195,10 +246,10 @@ terraform plan
 terraform apply
 ```
 
-`init` downloads the providers, `plan` previews the changes, and `apply` makes them. Running `plan` again right after `apply` shows
-no changes.
+`terraform init` downloads the providers, `terraform plan` previews the changes without making them, and `terraform apply` makes
+them. Running `terraform plan` again straight after an apply reports no changes, which shows the declarative behaviour.
 
-### Remember
+### Key takeaway
 
-Terraform: declarative, agentless, driven by a state file. Reading the file as a list of steps to run in order is the usual
-mistake.
+Terraform is declarative and agentless, and it keeps a state file. Reading its files as a list of steps to run in order is the
+usual mistake.

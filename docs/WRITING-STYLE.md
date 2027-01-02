@@ -35,7 +35,7 @@ Boson's screenshots are for voice only. Do not write a question on the same scen
 
 ## Explanations
 
-See [EXPLANATIONS.md](EXPLANATIONS.md): five parts (what this is, your question, why the other choices are wrong, configure and verify, remember), with length floors. This file keeps only the voice rules and the ban list.
+See [EXPLANATIONS.md](EXPLANATIONS.md): four plain labels, long connected paragraphs and length floors. This file keeps only the voice rules and the ban list.
 
 ## Avoid
 
