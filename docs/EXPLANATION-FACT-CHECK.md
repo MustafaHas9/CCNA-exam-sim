@@ -78,3 +78,23 @@ source this time), **illustrative** (sample output written to match the normal f
 Every "known, not re-checked" row above should be confirmed by the owner's spot-check or against Cisco documentation before these
 explanations go into the bank. Sample output blocks are written to match the usual IOS format and should be compared with a real device or
 a Cisco page.
+
+## Second edition check (2027-01-02, later the same day)
+
+The owner supplied the second edition of both volumes (Volume 1 2024, Volume 2 2025, one PDF of 1,924 pages, citing the v1.1
+blueprint). The first-edition Volume 1 used above is now superseded. These rows were upgraded from "known, not re-checked" to
+**confirmed in the textbook**:
+
+| Claim | Where |
+|---|---|
+| `show ip interface` prints a `Helper address is <ip>` line, and `Helper address is not set` when none is configured | Volume 2, DHCP chapter |
+| Terraform is written in HCL, and the comparison of Ansible and Terraform (YAML against HCL, SSH or NETCONF against APIs) | Volume 2, automation chapter |
+| Ansible is agentless, uses YAML, and reaches devices over SSH or NETCONF | Volume 2, automation chapter |
+| `errdisable recovery interval` and the automatic recovery command for port security | Volume 2, port security chapter |
+| Port security has shutdown, protect and restrict violation modes | Volume 2, port security chapter |
+| A native VLAN mismatch between trunk ports affects EtherChannel bundling | Volume 1, EtherChannel chapter |
+
+Still **not** found in the textbook text searched: UDLD, and the wording "loop-inconsistent" and "root-inconsistent" (both books have Root
+Guard and Loop Guard sections, and the state names were not located with a plain text search), the NAT translation timeout, and
+the `giaddr` field. These stay on Cisco documentation and the RFCs. A full re-check of every "known, not re-checked" row against
+the second edition is still to do before the batch goes into the bank.
