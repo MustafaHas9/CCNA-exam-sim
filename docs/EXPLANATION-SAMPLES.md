@@ -52,7 +52,7 @@ responds to BPDUs that *stop* arriving. Root guard and BPDU guard respond to BPD
 | Root guard | Ports facing switches that must not become the root | A superior BPDU arrives | Holds the port in root-inconsistent until the superior BPDUs stop |
 | BPDU guard | Edge ports with PortFast | Any BPDU arrives | Puts the port in the err-disabled state |
 | BPDU filter | Edge ports | Nothing | Stops the port sending or processing BPDUs |
-| UDLD | Fibre or copper links | Traffic flows one way only | Detects the fault and, in aggressive mode, err-disables the port |
+| UDLD | Fibre or copper links | Traffic flows one way only | Detects the one-way link and err-disables the port; aggressive mode also acts when messages from a known neighbour stop |
 
 The stem gives two facts: the port is not a designated port, and it has stopped receiving BPDUs because of a unidirectional link.
 Missing BPDUs on a port that is not designated is the exact condition loop guard watches for, so loop guard is the feature that
@@ -281,9 +281,9 @@ keyword on the `ipv6 address` command asks for that.
 There is one difficulty. A MAC address has only 48 bits, and the interface ID needs 64. Modified EUI-64 closes the gap by inserting
 the fixed 16 bits FFFE in the exact middle of the MAC address, between the third and fourth bytes. It also inverts one bit in the
 first byte, the seventh bit, which is called the universal/local bit. In a MAC address a 0 in that position means the address was
-burned in by the manufacturer. In an IPv6 interface ID the meaning is turned around, so that a 1 marks a universally unique
+assigned by the manufacturer (it is burned in), and a 1 means it was set locally. In an IPv6 interface ID the meaning is turned around, so that a 1 marks a universally unique
 address. The inversion is why a burned-in MAC address whose first byte ends in the bits 00 produces an interface ID whose first
-byte ends in 10.
+byte ends in 10. An address that was set locally has a 1 there, and the inversion turns it into a 0.
 
 Working through the address in the question, each row bolds what its step changes:
 
